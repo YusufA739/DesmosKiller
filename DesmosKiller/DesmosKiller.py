@@ -269,7 +269,9 @@ def quickplot(xlist=None, ylist=None, color=None): #useful for quickly deducing 
     #finally, plot the data
     plt.plot(xlist, ylist, color=color)
 
-# lims not needed; check in generate_array_then_graph for the lims. Lims are not needed because they're useless. Just generate values outside the range its calm
+
+#note
+# lims not needed; check in generate_array_then_graph for the lims. Lims are not needed because they're useless. Just generate values outside the range its calm. Ok maybe i was wrong ngl
 def yrangeauto(ylist):
    plt.ylim(min(ylist), max(ylist))
 def xrangeauto(xlist):
@@ -280,8 +282,8 @@ def yrange(ymin, ymax):
    plt.ylim(ymin, ymax)
 
 def generate_array_then_graph(minimum_x=None, maximum_x=None, f=None, incrementsperunit=None, color=None, shw=None, showAxes=None, showXaxis=None, showYaxis=None, fitToscreen=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, xlabel=None, ylabel=None, title=None, supTitle=None, functionLabel=None, showLegend=None, ignoreAxesLabelling=None):  # reciprocal step can also be thought of as gradings between 0 and 1. So the gradings is 100 per unit if this is 100
-    max_y = -9999999999999999999999999999999999999999999999999999999999  # arbitrary small number, so that the first y value is always larger than this
-    min_y = 9999999999999999999999999999999999999999999999999999999999  # arbitrary large number, so that the first y value is always smaller than this
+    max_y = -9999999999999999999999999999999999999999999999999999999999  # arbitrarily small number, so that the first y value is always larger than this
+    min_y = 9999999999999999999999999999999999999999999999999999999999  # arbitrarily large number, so that the first y value is always smaller than this
     if str(type(minimum_x)) == "<class 'float'>":
         if str(type(minimum_x)) == "<class 'int'>":
             minimum_x = int(minimum_x)
