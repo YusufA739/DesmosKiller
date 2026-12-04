@@ -8,7 +8,8 @@ import numpy as np
 # from sklearn.linear_model import LinearRegression as lr 
 
 
-def graph(xlist=None, ylist=None, color=None, shw=None, showAxes=None, showXaxis=None, showYaxis=None, fitToscreen=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, xlabel=None, ylabel=None, titlelabel=None, superTitlelabel=None, functionLabel=None, showLegend=None, ignoreAxesLabelling=None, skLinearRegression = None): #this doesn't need a parametric version as it supports custom x and y values
+#note
+def graph(xlist=None, ylist=None, color=None, show=None, showAxes=None, showXaxis=None, showYaxis=None, fitToscreen=None, fitXtoScreen=None, fitYtoScreen=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, xlabel=None, ylabel=None, titlelabel=None, superTitlelabel=None, functionLabel=None, showLegend=None, ignoreAxesLabelling=None, scatter = True, skLinearRegression = None): #this doesn't need a parametric version as it supports custom x and y values
     #(it does not generate values, so yeah. Pretty self-explanatory)
     #givenYMIN and givenYMAX are there so you can calculate the max and min y-axis values beforehand so it doesn't get overwritten
 
@@ -47,9 +48,12 @@ def graph(xlist=None, ylist=None, color=None, shw=None, showAxes=None, showXaxis
                 ylist.append(20)
     #end of padding (now we can calc the mins and maxes and save(cache is the wrong word) the values in a variable (so in RAM))
 
-    #get mins and maxes for x and y axes
+#note: this line here makes xrangeauto and yrangeauto functions redundant, as we already precompute the minima and maxima limits. This means
+#we can just use the same var names in code and just treat it the same. reduces number of if statements (for the fit to screen section)
+    #get default mins and maxes for x and y axes
     min_x, max_x, min_y, max_y = min(xlist), max(xlist), min(ylist), max(ylist)
 
+    #overrides from user
     #update lims (we don't know if graph is called or if generate was called, generate has checks for lims in itself. But if it is called by graph() then we have to check, so check either way as )
     if givenYMIN is not None:
         if givenYMIN < min_y:
@@ -72,15 +76,17 @@ def graph(xlist=None, ylist=None, color=None, shw=None, showAxes=None, showXaxis
         y_axis(min_y, max_y)
 
     #fit to screen (limits)
-    if not fitToscreen: #rediscovered these lines actually do something (this affects the view of the graph, so how zoomed in or out it is)
-        #if no lims are set, the graph will be at max zoom, while still keeping all points within view port. Very useful rediscovery
-        if min_y != max_y:
-            yrange(min_y, max_y)
-            # yrangeauto(ylist) #automatically finds smallest and largest vals instead of manual passing, but does not allow overriding using givenYMAX and givenYMIN
-            #(already done min and max in here anyway so it's not needed imo, but there anyway)
-        if min_x != max_x:
-            xrange(min_x, max_x)
-            # xrangeauto(xlist) #no override is given for this. Only givenYMIN and givenYMAX for overriding. Will not add it in. Overriding needs to
+    #if this is false, then on some monitor resolutions, the graph will be too zoomed in, especially if data is on higher order magnitudes
+    #for exmaple: 10^4 or 10^3
+    #rediscovered these lines actually do something (this affects the view of the graph, so how zoomed in or out it is)
+    #if no lims are set, the graph will be at max zoom, while still keeping all points within view port. Very useful rediscovery
+    if min_y != max_y and (fitYtoScreen or fitToscreen):
+        yrange(min_y, max_y)
+        # yrangeauto(ylist) #automatically finds smallest and largest vals instead of manual passing, but does not allow overriding using givenYMAX and givenYMIN
+        #(already done min and max in here anyway so it's not needed imo, but there anyway)
+    if min_x != max_x and (fitXtoScreen or fitToscreen):
+        xrange(min_x, max_x)
+        # xrangeauto(xlist) #no override is given for this. Only givenYMIN and givenYMAX for overriding. Will not add it in. Overriding needs to
 
     #convert to numpy array
     xcoords = np.array(xlist)
@@ -96,8 +102,9 @@ def graph(xlist=None, ylist=None, color=None, shw=None, showAxes=None, showXaxis
         else:
             functionLabel = "f(x)"
 
-
-    plotData(xcoords, ycoords, color, functionLabel)#call formatLegend() in here?
+#note
+    #data is plotted here
+    plotData(xcoords, ycoords, color, functionLabel, scatter)#call formatLegend() in here?
     if showLegend:
         formatLegend()
 
@@ -117,11 +124,15 @@ def graph(xlist=None, ylist=None, color=None, shw=None, showAxes=None, showXaxis
 
 
     #last line, should be anyway afaik maybe, maybe not. But I think you can't edit a plot after showing, or it's bad practice imo anyway
-    if shw:
+    if show:
         show()
 
-def plotData(xcoords, ycoords, color="red", functionLabel="Unnamed Function y=f(x)"):#default names are better than None imo
-    plt.plot(xcoords, ycoords, color=color, label=functionLabel)
+#update to main
+def plotData(xcoords, ycoords, color="red", functionLabel="Unnamed Function y=f(x)", scatter = False):#default names are better than None imo
+    if scatter:
+        plt.scatter(xcoords, ycoords, color=color, label=functionLabel)
+    else:
+        plt.plot(xcoords, ycoords, color=color, label=functionLabel)
 
 def labelXaxis(string):
     plt.xlabel(string)
@@ -281,7 +292,7 @@ def xrange(xmin, xmax):
 def yrange(ymin, ymax):
    plt.ylim(ymin, ymax)
 
-def generate_array_then_graph(minimum_x=None, maximum_x=None, f=None, incrementsperunit=None, color=None, shw=None, showAxes=None, showXaxis=None, showYaxis=None, fitToscreen=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, xlabel=None, ylabel=None, title=None, supTitle=None, functionLabel=None, showLegend=None, ignoreAxesLabelling=None):  # reciprocal step can also be thought of as gradings between 0 and 1. So the gradings is 100 per unit if this is 100
+def generate_arrays(minimum_x=None, maximum_x=None, f=None, incrementsperunit=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None):  # reciprocal step can also be thought of as gradings between 0 and 1. So the gradings is 100 per unit if this is 100
     max_y = -9999999999999999999999999999999999999999999999999999999999  # arbitrarily small number, so that the first y value is always larger than this
     min_y = 9999999999999999999999999999999999999999999999999999999999  # arbitrarily large number, so that the first y value is always smaller than this
     if str(type(minimum_x)) == "<class 'float'>":
@@ -357,9 +368,10 @@ def generate_array_then_graph(minimum_x=None, maximum_x=None, f=None, increments
 
 
     # then finally graph f(x) using values we generated, and send to graph() which only does plotting. Delegation to reduce repetitive lines
-    graph(coords_x, coords_y, color, shw, showAxes, showXaxis, showYaxis, fitToscreen, min_y, max_y, min_x, max_x, xlabel, ylabel, title, supTitle, functionLabel, showLegend, ignoreAxesLabelling) #showAxes, showXaxis, showYaxis and fitToscreen are delegated to graph
-    #this way the code has less repetition (the calc would have to pass thru graph anyway so make graph do checks etc. for axes and fit)
-    #no need to pass: ymin and ymax, they will be recalced anyway for accuracy and consistency in value (reliability)
+    return (coords_x, coords_y)
+    #reduce repition as the comment says below. Maintain redundant copies of passed params and having to update this function
+    #every time i update graph() makes no sense. - 4/12/2026
+    #this way the code has less repetition (the calc would have to pass thru graph anyway so make graph do checks etc. for axes and fit) -old me
 
 #does not need to be called manually, so it is not provided in package
 def x_axis(minimum_x, maximum_x):  # needed for x-axis, do not change
