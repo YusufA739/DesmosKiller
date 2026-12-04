@@ -1,7 +1,7 @@
 from setuptools import setup
 
 setup(name="DesmosKiller",
-    version="11.0",
+    version="11.1",
     packages=["DesmosKiller"],
     install_requires=["matplotlib"],
     author="YusufA442",
