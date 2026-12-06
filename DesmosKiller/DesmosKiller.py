@@ -30,12 +30,17 @@ def graph(xlist=None, ylist=None, color=None, show=None, showAxes=None, showXaxi
         print("y list is None")
         for carrier in range(10):
             ylist.append(carrier)
+    if len(xlist) == 0 and len(ylist) == 0:
+            print("Note: Both lists were empty. This could indicate an issue with your code that generates these list. Please check your data and try again")
+            for carrier in range(10):
+                xlist.append(carrier)
+                ylist.append(carrier)
     if len(xlist) == 0:
-        print("xlist is empty")
+        print("xlist is empty. Populating with default linear values")
         for carrier in range(10):
             xlist.append(carrier)
     if len(ylist) == 0:
-        print("ylist is empty")
+        print("ylist is empty. Populating with default linear values")
         for carrier in range(10):
             ylist.append(carrier)
     if len(xlist) != len(ylist):
@@ -292,6 +297,7 @@ def xrange(xmin, xmax):
 def yrange(ymin, ymax):
    plt.ylim(ymin, ymax)
 
+#f means f(x) = x^2 etc. its the function f of x. Make a function (def f(x): return x**2) and pass it here as an arg
 def generate_arrays(minimum_x=None, maximum_x=None, f=None, incrementsperunit=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None):  # reciprocal step can also be thought of as gradings between 0 and 1. So the gradings is 100 per unit if this is 100
     max_y = -9999999999999999999999999999999999999999999999999999999999  # arbitrarily small number, so that the first y value is always larger than this
     min_y = 9999999999999999999999999999999999999999999999999999999999  # arbitrarily large number, so that the first y value is always smaller than this
