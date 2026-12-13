@@ -9,4 +9,4 @@ github: https://github.com/yusufa739/DesmosKiller
 For Github: Only the DesmosKiller folder is installed, so all tester files will not be available. You could add them after but you will have to change import path
 
 Features: 
-Reduced redundancy - optional improvements commented out
+show param and show function issues. Renamed show to showPlots as shw is not as descriptive

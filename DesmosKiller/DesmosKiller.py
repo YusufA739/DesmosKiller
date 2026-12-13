@@ -72,7 +72,7 @@ def check_limits(givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None,
 
 
 #note
-def graph(xlist=None, ylist=None, color=None, show=None, showAxes=None, showXaxis=None, showYaxis=None, fitToscreen=None, fitXtoScreen=None, fitYtoScreen=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, xlabel=None, ylabel=None, titlelabel=None, superTitlelabel=None, functionLabel=None, showLegend=None, ignoreAxesLabelling=None, scatter = True, skLinearRegression = None): #this doesn't need a parametric version as it supports custom x and y values
+def graph(xlist=None, ylist=None, color=None, showPlots=None, showAxes=None, showXaxis=None, showYaxis=None, fitToscreen=None, fitXtoScreen=None, fitYtoScreen=None, givenXMIN=None, givenXMAX=None, givenYMIN=None, givenYMAX=None, xlabel=None, ylabel=None, titlelabel=None, superTitlelabel=None, functionLabel=None, showLegend=None, ignoreAxesLabelling=None, scatter = True, skLinearRegression = None): #this doesn't need a parametric version as it supports custom x and y values
     #(it does not generate values, so yeah. Pretty self-explanatory)
     #givenYMIN and givenYMAX are there so you can calculate the max and min y-axis values beforehand so it doesn't get overwritten
 
@@ -148,7 +148,7 @@ def graph(xlist=None, ylist=None, color=None, show=None, showAxes=None, showXaxi
 
 
     #last line, should be anyway afaik maybe, maybe not. But I think you can't edit a plot after showing, or it's bad practice imo anyway
-    if show:
+    if showPlots:
         show()
 
 #update to main
@@ -182,8 +182,8 @@ def scatter(x, y, color="orange", label="Unnamed Scatter"):
 def pause(time=0):
     plt.pause(time)
 
-def grid(show=True):
-    plt.grid(show)
+def grid(showPlots=True):
+    plt.grid(showPlots)
 
 def newSubplotGrid(rows, columns):
     fig, axes = plt.subplots(rows, columns)
